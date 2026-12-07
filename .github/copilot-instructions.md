@@ -35,7 +35,7 @@ ixpert-for-ipad/
 │       ├── MasterViewController.{h,m}    # Root controller; only loads OptionViewController
 │       ├── OptionViewController.{h,m}   # All-in-one: mode selection, input/output, encode/decode
 │       ├── HowtoViewController.{h,m}    # Usage instructions shown in a UIPopoverController
-│       ├── HowtoViewController2.m       # Second how-to page
+│       ├── HowtoViewController2.m       # Unused copy of HowtoViewController.m; not in the Xcode target
 │       ├── RatingSystem.{h,m}           # Numeral system conversions (Hex, Bin, Oct, Rev, Leet)
 │       ├── Hashes.{h,m}                 # Base64 and MD5 implementations
 │       ├── main.m                       # Application entry point
@@ -70,7 +70,7 @@ ixpert-for-ipad/
 - **Unified single-view layout:** All mode buttons, Encode/Decode buttons, and I/O text views live in `OptionViewController` (versus the iPhone version which used view flipping between separate controllers).
 - **Checkbox-style button selection:** Tapping a mode button deselects all others and visually highlights the selected one in-place.
 - **Popover guide:** The how-to guide uses `UIPopoverController` (iPad-only API) instead of a full-screen view transition.
-- **Manual Reference Counting (MRC):** All memory management is done explicitly with `retain`/`release`/`autorelease`. No `@autoreleasepool` blocks or ARC annotations.
+- **Manual Reference Counting (MRC):** All memory management is done explicitly with `retain`/`release`/`autorelease`. `main.m` uses `@autoreleasepool` and `AppDelegate.h` uses the `strong` property attribute, both valid under MRC; there are no `__strong`/`__weak` qualifiers.
 
 ## Conversion Modes
 
@@ -120,7 +120,7 @@ This repository has no build or deployment pipeline. All workflows call reusable
 
 - **Language:** Objective-C with manual memory management. No ARC, no Swift.
 - **File structure:** `.h` header + `.m` implementation pairs for each class.
-- **Naming:** `camelCase` for methods and variables; `PascalCase` for classes and types.
+- **Naming:** Classes are `PascalCase`. The original methods and instance variables are mostly `PascalCase` too (`ChangeProcessor:`, `Process:`, `ASCIItoHex:`, `NSStringOption`, `UIButtonHex`), alongside UIKit's camelCase overrides. Match the surrounding code and don't rename existing identifiers.
 - **XIB/NIB files:** UI layout is defined in Interface Builder XIB files alongside their corresponding view controller `.h`/`.m` files.
 - **No external dependencies:** The project uses only Apple system frameworks (UIKit, Foundation, CommonCrypto). There is no package manager (no CocoaPods, Carthage, or Swift Package Manager).
 - **Image naming:** Button images follow the pattern `Button <Mode> Norm.png` / `Button <Mode> Sele.png` for normal and selected states. The app bundles the copies in `Project/iXpert for iPad/`; `Imgs/` holds source art that is not part of the Xcode build.

@@ -48,7 +48,6 @@ An iPad-optimized version of the iXpert computational unit converter, rebuilt wi
 - **`RatingSystem`** -- numeral system conversions (Hex, Binary, Octal, Reverse, Leet) -- same as the iPhone version
 - **`Hashes`** -- Base64 encoding/decoding and MD5 hashing -- same as the iPhone version
 - **`HowtoViewController`** -- usage instructions, displayed in a popover rather than a full-screen view
-- **`HowtoViewController2`** -- additional how-to content page
 
 ## Technologies
 
@@ -77,7 +76,7 @@ ixpert-for-ipad/
 │       ├── MasterViewController.{h,m}      # Root controller (loads OptionViewController)
 │       ├── OptionViewController.{h,m}      # All-in-one: mode selection, input/output, encode/decode
 │       ├── HowtoViewController.{h,m}       # Usage instructions (shown in popover)
-│       ├── HowtoViewController2.m          # Additional how-to page
+│       ├── HowtoViewController2.m          # Unused copy of HowtoViewController.m (not compiled)
 │       ├── RatingSystem.{h,m}              # Numeral system conversions
 │       ├── Hashes.{h,m}                    # Base64 and MD5 implementations
 │       ├── main.m

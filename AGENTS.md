@@ -31,7 +31,7 @@ Pre-built artifacts live in `Build/` (`.app` bundle and `.ipa`). Verification is
 
 ## Conventions
 
-- MRC throughout: pair every `alloc`/`retain`/`copy` with `release`/`autorelease`; `dealloc` releases outlets, `viewDidUnload` nils them. No `weak`/`__strong`/`@autoreleasepool`.
+- MRC throughout: pair every `alloc`/`retain`/`copy` with `release`/`autorelease`; `dealloc` releases outlets, `viewDidUnload` nils them. Don't add `weak` or `__strong`/`__weak`. The existing `@autoreleasepool` in `main.m` and the `strong` property attribute in `AppDelegate.h` are valid under MRC and stay.
 - `.h`/`.m` pairs per class; UI in matching XIB files wired through IBOutlet/IBAction.
 - Button image assets follow `Button <Mode> Norm.png` / `Button <Mode> Sele.png`. The Xcode project bundles the copies in `Project/iXpert for iPad/`; `Imgs/Buttons/` is source art outside the build.
 
