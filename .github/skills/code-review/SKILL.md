@@ -45,9 +45,10 @@ guide disagree, the guide wins and this file should be corrected in the same pul
    `git symbolic-ref refs/remotes/origin/HEAD` (strip `refs/remotes/origin/`; fall back to `main`),
    then read the diff with `git diff <default>...HEAD` and the file list with
    `git diff <default>...HEAD --name-only`.
-2. **Read whole files, not just hunks.** A hunk cannot show a layering violation, a missing
-   test, or a duplicated helper. Open every changed file in full, plus the files it imports
-   from the layer below.
+2. **Read whole files, not just hunks.** A hunk cannot show an unbalanced `retain`/`release`
+   or a duplicated helper. Open every changed file in full, plus the headers it imports and
+   its XIB, since an outlet renamed in a header but not in the XIB compiles cleanly and
+   crashes at load.
 3. **Check the change set as a unit** — not only the code. A change that alters behaviour,
    configuration, or architecture is incomplete without its changelog entry and its
    documentation update, and that omission is a finding in its own right.
@@ -64,7 +65,7 @@ them before the generic ones.
 
 - **Conversion correctness is the product.** Every mode needs its boundaries checked: empty input, odd-length hex, invalid Base64 padding, non-ASCII characters, and the one-way modes staying one-way. A silent wrong answer is the worst failure here.
 - **Popovers and action sheets are iPad-specific and stateful.** A popover presented while another is visible, or one that is not dismissed when its anchor disappears, raises at runtime. Check the presentation and dismissal paths together.
-- **Manual reference counting, everywhere.** Balance every `retain` with a `release`; no ARC, no Swift. **Critical** when unbalanced, and expect `-fno-objc-arc` on the `.m` files with a modern Xcode.
+- **Manual reference counting, everywhere.** Balance every `retain` with a `release`; no ARC, no Swift. **Critical** when unbalanced. The project leaves ARC off, so `-fno-objc-arc` matters only if a build-setting change turns ARC on.
 - **Button images follow `Button <Mode> Norm.png` / `Button <Mode> Sele.png`.** A new mode needs both states, at the right size, in `Project/iXpert for iPad/` and in the target's Copy Bundle Resources (the Xcode project bundles those copies; `Imgs/Buttons/` is source art outside the build) — a missing selected image shows an invisible button in the pressed state.
 - **Only Apple system frameworks** (UIKit, Foundation, CommonCrypto). There is no CocoaPods, Carthage, or SwiftPM here and none should be added.
 - **UI layout is in XIB files** — an outlet renamed in the header without the XIB update crashes at load while compiling cleanly.
@@ -75,7 +76,7 @@ them before the generic ones.
 
 ```bash
 # open "Project/iXpert for iPad.xcodeproj" in Xcode, target an iPad Simulator, Cmd+R
-# with a modern Xcode: add -fno-objc-arc under Build Settings → Other C Flags
+# only if ARC gets turned on: add -fno-objc-arc under Build Settings → Other C Flags
 ```
 
 ## Tests
