@@ -16,7 +16,7 @@ No build automation and no automated tests (no XCTest target). CI is `.github/wo
 
 1. Open `Project/iXpert for iPad.xcodeproj` in Xcode.
 2. Select an iPad Simulator target, run with `Cmd+R`.
-3. Under modern Xcode, the MRC sources need `-fno-objc-arc` (Build Settings → Other C Flags, or per-file in Build Phases → Compile Sources).
+3. The project never sets `CLANG_ENABLE_OBJC_ARC`, so ARC stays off. If a settings change turns ARC on, add `-fno-objc-arc` (Build Settings → Other C Flags, or per-file in Build Phases → Compile Sources) instead of converting the code.
 
 Pre-built artifacts live in `Build/` (`.app` bundle and `.ipa`). Verification is by hand: pick a mode, enter text, tap Encode/Decode, check output; tap the `i` button for the action sheet and the how-to popover.
 
@@ -32,7 +32,7 @@ Pre-built artifacts live in `Build/` (`.app` bundle and `.ipa`). Verification is
 ## Conventions
 
 - MRC throughout: pair every `alloc`/`retain`/`copy` with `release`/`autorelease`; `dealloc` releases outlets, `viewDidUnload` nils them. Don't add `weak` or `__strong`/`__weak`. The existing `@autoreleasepool` in `main.m` and the `strong` property attribute in `AppDelegate.h` are valid under MRC and stay.
-- `.h`/`.m` pairs per class; UI in matching XIB files wired through IBOutlet/IBAction.
+- UI is wired from XIB files through IBOutlet/IBAction. Renaming an outlet in a header without updating the XIB compiles cleanly and crashes at load.
 - Button image assets follow `Button <Mode> Norm.png` / `Button <Mode> Sele.png`. The Xcode project bundles the copies in `Project/iXpert for iPad/`; `Imgs/Buttons/` is source art outside the build.
 
 See `.github/copilot-instructions.md` for the full mode table and repository-structure breakdown, and `README.md` for the iPhone-vs-iPad feature comparison.

@@ -14,6 +14,7 @@ Unlike the iPhone version which used separate Option and Detail views with flip 
 ixpert-for-ipad/
 ├── .changes/unreleased/              # chlog changelog fragments
 ├── .github/
+│   ├── CODEOWNERS                    # Code owners (@rios0rios0 on every path)
 │   ├── copilot-instructions.md       # This file
 │   ├── skills/
 │   │   └── code-review/SKILL.md      # Tailored Copilot code-review skill
@@ -31,7 +32,7 @@ ixpert-for-ipad/
 ├── Project/
 │   ├── iXpert for iPad.xcodeproj/    # Xcode project file
 │   └── iXpert for iPad/              # Objective-C source files
-│       ├── AppDelegate.{h,m}         # App entry point
+│       ├── AppDelegate.{h,m}         # Application delegate; adds the root view to the window
 │       ├── MasterViewController.{h,m}    # Root controller; only loads OptionViewController
 │       ├── OptionViewController.{h,m}   # All-in-one: mode selection, input/output, encode/decode
 │       ├── HowtoViewController.{h,m}    # Usage instructions shown in a UIPopoverController
